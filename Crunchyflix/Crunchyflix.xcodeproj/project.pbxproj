@@ -38,9 +38,22 @@
 		AEF7B0010000000000000001 /* CrunchyflixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CrunchyflixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AEF7B001000000000000000C /* Exceptions for Crunchyflix resources */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = AE2F91D32EF3B941005C84CC /* Crunchyflix */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AE2F91D62EF3B941005C84CC /* Crunchyflix */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AEF7B001000000000000000C /* Exceptions for Crunchyflix resources */,
+			);
 			path = Crunchyflix;
 			sourceTree = "<group>";
 		};

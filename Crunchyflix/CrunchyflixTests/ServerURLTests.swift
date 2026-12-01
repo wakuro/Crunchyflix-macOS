@@ -56,14 +56,14 @@ struct ServerURLTests {
     }
 
     @Test("Une URL de serveur ne peut pas contenir un secret ou un fragment")
-    func rejectsEmbeddedCredentials() {
+    func rejectsEmbeddedCredentials() throws {
         for address in ["https://user@example.com", "https://example.com/?key=test",
                         "https://example.com/#test", "file:///tmp/test"] {
             #expect(throws: JellyfinAPIError.self) {
                 try JellyfinAPI.validatedServerURL(address)
             }
         }
-        #expect(try JellyfinAPI.validatedServerURL("https://example.com/jellyfin")
-            == "https://example.com/jellyfin")
+        let validated = try JellyfinAPI.validatedServerURL("https://example.com/jellyfin")
+        #expect(validated == "https://example.com/jellyfin")
     }
 }
