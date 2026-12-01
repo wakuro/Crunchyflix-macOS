@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Sandbox activé. L'ancien fichier de ce nom le mettait à false, avec le
+         commentaire « DISABLE Sandbox for development » — il n'était référencé
+         nulle part, mais restait une mine posée dans le dépôt (SEC-08).
+         Celui-ci est référencé par CODE_SIGN_ENTITLEMENTS et correct. -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+
+    <!-- Requêtes sortantes vers le serveur Jellyfin -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+
+    <!-- Choix d'une image de profil via NSOpenPanel -->
+    <key>com.apple.security.files.user-selected.read-only</key>
+    <true/>
+</dict>
+</plist>

@@ -1,0 +1,627 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AE99D5DF2EF46CC500DB3491 /* HomeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5CE2EF46CC500DB3491 /* HomeModels.swift */; };
+		AE99D5E02EF46CC500DB3491 /* AuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5CD2EF46CC500DB3491 /* AuthModels.swift */; };
+		AE99D5E12EF46CC500DB3491 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5D52EF46CC500DB3491 /* Constants.swift */; };
+		AE99D5E32EF46CC500DB3491 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5D22EF46CC500DB3491 /* KeychainManager.swift */; };
+		AE99D5E42EF46CC500DB3491 /* JellyfinAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5D02EF46CC500DB3491 /* JellyfinAPI.swift */; };
+		AE99D5E52EF46CC500DB3491 /* StorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5D32EF46CC500DB3491 /* StorageKeys.swift */; };
+		AEAD0C582EF750EA00E2644C /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = AEAD0C572EF750EA00E2644C /* Kingfisher */; };
+		AEAD0C5B2EF7511300E2644C /* VLCUI in Frameworks */ = {isa = PBXBuildFile; productRef = AEAD0C5A2EF7511300E2644C /* VLCUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AEF7B0010000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AE2F91CC2EF3B941005C84CC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AE2F91D32EF3B941005C84CC;
+			remoteInfo = Crunchyflix;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AE2F91D42EF3B941005C84CC /* Crunchyflix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Crunchyflix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE99D5CD2EF46CC500DB3491 /* AuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthModels.swift; sourceTree = "<group>"; };
+		AE99D5CE2EF46CC500DB3491 /* HomeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModels.swift; sourceTree = "<group>"; };
+		AE99D5D02EF46CC500DB3491 /* JellyfinAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinAPI.swift; sourceTree = "<group>"; };
+		AE99D5D22EF46CC500DB3491 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		AE99D5D32EF46CC500DB3491 /* StorageKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageKeys.swift; sourceTree = "<group>"; };
+		AE99D5D52EF46CC500DB3491 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		AEF7B0010000000000000001 /* CrunchyflixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CrunchyflixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AE2F91D62EF3B941005C84CC /* Crunchyflix */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Crunchyflix;
+			sourceTree = "<group>";
+		};
+		AEF7B0010000000000000002 /* CrunchyflixTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CrunchyflixTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AE2F91D12EF3B941005C84CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AEAD0C5B2EF7511300E2644C /* VLCUI in Frameworks */,
+				AEAD0C582EF750EA00E2644C /* Kingfisher in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEF7B0010000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AE2F91CB2EF3B941005C84CC = {
+			isa = PBXGroup;
+			children = (
+				AE99D5D72EF46CC500DB3491 /* Core */,
+				AE99D5DA2EF46CC500DB3491 /* Shared */,
+				AE2F91D62EF3B941005C84CC /* Crunchyflix */,
+				AEF7B0010000000000000002 /* CrunchyflixTests */,
+				AE2F91D52EF3B941005C84CC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AE2F91D52EF3B941005C84CC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AE2F91D42EF3B941005C84CC /* Crunchyflix.app */,
+				AEF7B0010000000000000001 /* CrunchyflixTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AE99D5CF2EF46CC500DB3491 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AE99D5CD2EF46CC500DB3491 /* AuthModels.swift */,
+				AE99D5CE2EF46CC500DB3491 /* HomeModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AE99D5D12EF46CC500DB3491 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				AE99D5D02EF46CC500DB3491 /* JellyfinAPI.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		AE99D5D42EF46CC500DB3491 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				AE99D5D22EF46CC500DB3491 /* KeychainManager.swift */,
+				AE99D5D32EF46CC500DB3491 /* StorageKeys.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		AE99D5D62EF46CC500DB3491 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				AE99D5D52EF46CC500DB3491 /* Constants.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		AE99D5D72EF46CC500DB3491 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AE99D5CF2EF46CC500DB3491 /* Models */,
+				AE99D5D12EF46CC500DB3491 /* Network */,
+				AE99D5D42EF46CC500DB3491 /* Storage */,
+				AE99D5D62EF46CC500DB3491 /* Utilities */,
+			);
+			name = Core;
+			path = ../Backend/Core;
+			sourceTree = SOURCE_ROOT;
+		};
+		AE99D5DA2EF46CC500DB3491 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Shared;
+			path = ../Backend/Shared;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AE2F91D32EF3B941005C84CC /* Crunchyflix */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE2F91DF2EF3B943005C84CC /* Build configuration list for PBXNativeTarget "Crunchyflix" */;
+			buildPhases = (
+				AE2F91D02EF3B941005C84CC /* Sources */,
+				AE2F91D12EF3B941005C84CC /* Frameworks */,
+				AE2F91D22EF3B941005C84CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AE2F91D62EF3B941005C84CC /* Crunchyflix */,
+			);
+			name = Crunchyflix;
+			packageProductDependencies = (
+				AEAD0C572EF750EA00E2644C /* Kingfisher */,
+				AEAD0C5A2EF7511300E2644C /* VLCUI */,
+			);
+			productName = Crunchyflix;
+			productReference = AE2F91D42EF3B941005C84CC /* Crunchyflix.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AEF7B0010000000000000006 /* CrunchyflixTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEF7B0010000000000000009 /* Build configuration list for PBXNativeTarget "CrunchyflixTests" */;
+			buildPhases = (
+				AEF7B0010000000000000003 /* Sources */,
+				AEF7B0010000000000000004 /* Frameworks */,
+				AEF7B0010000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AEF7B0010000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AEF7B0010000000000000002 /* CrunchyflixTests */,
+			);
+			name = CrunchyflixTests;
+			packageProductDependencies = (
+			);
+			productName = CrunchyflixTests;
+			productReference = AEF7B0010000000000000001 /* CrunchyflixTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AE2F91CC2EF3B941005C84CC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					AE2F91D32EF3B941005C84CC = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					AEF7B0010000000000000006 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = AE2F91D32EF3B941005C84CC;
+					};
+				};
+			};
+			buildConfigurationList = AE2F91CF2EF3B941005C84CC /* Build configuration list for PBXProject "Crunchyflix" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				en,
+				Base,
+			);
+			mainGroup = AE2F91CB2EF3B941005C84CC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AEAD0C562EF750EA00E2644C /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				AEAD0C592EF7511200E2644C /* XCLocalSwiftPackageReference "Dependencies/VLCUI" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AE2F91D52EF3B941005C84CC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AE2F91D32EF3B941005C84CC /* Crunchyflix */,
+				AEF7B0010000000000000006 /* CrunchyflixTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AE2F91D22EF3B941005C84CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEF7B0010000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AE2F91D02EF3B941005C84CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE99D5DF2EF46CC500DB3491 /* HomeModels.swift in Sources */,
+				AE99D5E02EF46CC500DB3491 /* AuthModels.swift in Sources */,
+				AE99D5E12EF46CC500DB3491 /* Constants.swift in Sources */,
+				AE99D5E32EF46CC500DB3491 /* KeychainManager.swift in Sources */,
+				AE99D5E42EF46CC500DB3491 /* JellyfinAPI.swift in Sources */,
+				AE99D5E52EF46CC500DB3491 /* StorageKeys.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEF7B0010000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AEF7B0010000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AE2F91D32EF3B941005C84CC /* Crunchyflix */;
+			targetProxy = AEF7B0010000000000000007 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AE2F91DD2EF3B943005C84CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AE2F91DE2EF3B943005C84CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AE2F91E02EF3B943005C84CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Crunchyflix/Crunchyflix.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Crunchyflix/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/lib");
+				OTHER_LDFLAGS = ("$(inherited)", "-lmpv");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "kuro-corp.Crunchyflix";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/include");
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Crunchyflix/Crunchyflix-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AE2F91E12EF3B943005C84CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Crunchyflix/Crunchyflix.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Crunchyflix/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/lib");
+				OTHER_LDFLAGS = ("$(inherited)", "-lmpv");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "kuro-corp.Crunchyflix";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/include");
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Crunchyflix/Crunchyflix-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AEF7B001000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "kuro-corp.CrunchyflixTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/include");
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Crunchyflix/Crunchyflix-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Crunchyflix.app/Contents/MacOS/Crunchyflix";
+			};
+			name = Debug;
+		};
+		AEF7B001000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "kuro-corp.CrunchyflixTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(MPV_PREFIX)/include");
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Crunchyflix/Crunchyflix-Bridging-Header.h";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Crunchyflix.app/Contents/MacOS/Crunchyflix";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AE2F91CF2EF3B941005C84CC /* Build configuration list for PBXProject "Crunchyflix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE2F91DD2EF3B943005C84CC /* Debug */,
+				AE2F91DE2EF3B943005C84CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE2F91DF2EF3B943005C84CC /* Build configuration list for PBXNativeTarget "Crunchyflix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE2F91E02EF3B943005C84CC /* Debug */,
+				AE2F91E12EF3B943005C84CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AEF7B0010000000000000009 /* Build configuration list for PBXNativeTarget "CrunchyflixTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEF7B001000000000000000A /* Debug */,
+				AEF7B001000000000000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AEAD0C592EF7511200E2644C /* XCLocalSwiftPackageReference "Dependencies/VLCUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Dependencies/VLCUI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AEAD0C562EF750EA00E2644C /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = revision;
+				revision = d30a5fad881137e2267f96a8e3fc35c58999bb94;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AEAD0C572EF750EA00E2644C /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AEAD0C562EF750EA00E2644C /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		AEAD0C5A2EF7511300E2644C /* VLCUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AEAD0C592EF7511200E2644C /* XCLocalSwiftPackageReference "Dependencies/VLCUI" */;
+			productName = VLCUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AE2F91CC2EF3B941005C84CC /* Project object */;
+}
