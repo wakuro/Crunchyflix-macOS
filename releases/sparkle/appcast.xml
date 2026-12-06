@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Crunchyflix</title><link>https://github.com/wakuro/Crunchyflix-macOS/releases/latest/download/appcast.xml</link><item><title>Crunchyflix 1.1.2</title><description>Cette version corrige la connexion aux versions récentes de Jellyfin et configure les mises à jour intégrées via Sparkle.
+
+Édition de test Apple Silicon, macOS 26 ou plus, signée ad hoc et non notarisée.</description><sparkle:version>4</sparkle:version><sparkle:shortVersionString>1.1.2</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/wakuro/Crunchyflix-macOS/releases/download/v1.1.2/Crunchyflix-1.1.2-4.zip" length="66619202" type="application/octet-stream" sparkle:edSignature="lAgt0V1viaXeh6mCi5rC/M9AS/d4jjL3moCsGrL3QLMYeax4KpnrHScFdpAcukTgV1aGOz1Vnn4uAdd1Sk1XAA==" /></item></channel></rss>
+<!-- sparkle-signatures:
+edSignature: Pg/8B74vYJ91pptZKtAz+MdEI7hJzPHEso+OPL8BEVoPpwC177UJGcLjHIid8ox94SEgrL4xKF6kLkl99OoVDA==
+length: 989
+-->
