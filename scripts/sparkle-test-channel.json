@@ -1,0 +1,6 @@
+{
+  "version": "1.1.2",
+  "build": 4,
+  "feed": "https://github.com/wakuro/Crunchyflix-macOS/releases/latest/download/appcast.xml",
+  "public_key": "pNJ0Q5UB2KHzRNKCblMYJlGQfO3ZqjFhTo5dlsQmWM4="
+}
