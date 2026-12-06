@@ -9,14 +9,14 @@ work="${RUNNER_TEMP:?Runner GitHub macOS requis}/crunchyflix-test-dmg"
 mkdir "$work"
 mkdir "$work/staging" "$work/delivery" "$work/mounted"
 app="$work/build/Build/Products/Release/Crunchyflix.app"
-dmg="$work/delivery/Crunchyflix-1.1.0-test-arm64.dmg"
+dmg="$work/delivery/Crunchyflix-1.1.1-test-arm64.dmg"
 
 # Homebrew's bottle may require the runner's OS; don't make a macOS 14
 # compatibility promise for this private test package.
 xcodebuild -project Crunchyflix/Crunchyflix.xcodeproj -scheme Crunchyflix \
     -configuration Release -destination 'platform=macOS,arch=arm64' \
     -derivedDataPath "$work/build" -onlyUsePackageVersionsFromResolvedFile \
-    ARCHS=arm64 MACOSX_DEPLOYMENT_TARGET=26.0 MARKETING_VERSION=1.1.0 CURRENT_PROJECT_VERSION=2 \
+    ARCHS=arm64 MACOSX_DEPLOYMENT_TARGET=26.0 MARKETING_VERSION=1.1.1 CURRENT_PROJECT_VERSION=3 \
     CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
     CRUNCHYFLIX_UPDATE_FEED_URL= CRUNCHYFLIX_UPDATE_PUBLIC_ED_KEY= \
     MPV_PREFIX="$(brew --prefix mpv)" \
@@ -31,7 +31,7 @@ app = Path(sys.argv[1])
 info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
 entitlements = plistlib.loads(Path(sys.argv[2]).read_bytes())
 assert info['CFBundleIdentifier'] == 'kuro-corp.Crunchyflix'
-assert info['CFBundleVersion'] == '2' and info['CFBundleShortVersionString'] == '1.1.0'
+assert info['CFBundleVersion'] == '3' and info['CFBundleShortVersionString'] == '1.1.1'
 assert info['LSMinimumSystemVersion'] == '26.0'
 assert not info.get('SUFeedURL') and not info.get('SUPublicEDKey')
 assert entitlements['com.apple.security.app-sandbox'] and entitlements['com.apple.security.network.client']
