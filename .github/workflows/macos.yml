@@ -46,6 +46,12 @@ jobs:
           BUILT_APP: ${{ runner.temp }}/crunchyflix-build/Build/Products/Debug/Crunchyflix.app
         run: |
           framework="$BUILT_APP/Contents/Frameworks/Sparkle.framework"
-          test -f "$framework/Sparkle"
-          test -d "$framework/Versions/Current/XPCServices/Installer.xpc"
-          otool -L "$BUILT_APP/Contents/MacOS/Crunchyflix" | grep -F 'Sparkle.framework/'
+          test -f "$framework/Sparkle" || { printf '%s\n' 'Sparkle.framework binary missing' >&2; exit 1; }
+          test -d "$framework/Versions/Current/XPCServices/Installer.xpc" || { printf '%s\n' 'Installer.xpc missing' >&2; exit 1; }
+          # Xcode can put the app code in a separate dylib in Debug.
+          image="$BUILT_APP/Contents/MacOS/Crunchyflix"
+          if [[ -f "$image.debug.dylib" ]]; then
+            image="$image.debug.dylib"
+          fi
+          printf 'Inspecting %s\n' "${image##*/}"
+          otool -L "$image" | grep -F 'Sparkle.framework/'
