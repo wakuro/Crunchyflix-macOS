@@ -245,7 +245,7 @@ actor JellyfinAPI {
         request.setValue("image/png", forHTTPHeaderField: "Content-Type")
 
         // En-tête standard, avec le DeviceId persistant (SEC-15)
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
         request.httpBody = base64Data
         request.timeoutInterval = 60
 
@@ -305,7 +305,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         do {
             let (_, response) = try await self.session.data(for: request)
@@ -352,7 +352,7 @@ actor JellyfinAPI {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(authorizationHeaderBase(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeaderBase(), forHTTPHeaderField: "Authorization")
 
         let body = AuthenticationRequest(username: username, pw: password)
         request.httpBody = try JSONEncoder().encode(body)
@@ -1228,7 +1228,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1312,7 +1312,7 @@ actor JellyfinAPI {
         // This endpoint returns an array directly, not wrapped in Items
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (data, response) = try await self.session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1347,7 +1347,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1386,7 +1386,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1411,7 +1411,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         let body: [String: Any] = ["UserId": uid]
@@ -1442,7 +1442,7 @@ actor JellyfinAPI {
         }
         var request = URLRequest(url: infoUrl)
         request.httpMethod = "POST"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         // Body
@@ -1586,7 +1586,7 @@ actor JellyfinAPI {
             guard let url = URL(string: endpoint) else { continue }
 
             var request = URLRequest(url: url)
-            request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+            request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
 
             do {
@@ -1703,7 +1703,7 @@ actor JellyfinAPI {
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         do {
@@ -1742,7 +1742,7 @@ actor JellyfinAPI {
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (_, response) = try await self.session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1758,7 +1758,7 @@ actor JellyfinAPI {
         }
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (_, response) = try await self.session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1774,7 +1774,7 @@ actor JellyfinAPI {
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (_, response) = try await self.session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1790,7 +1790,7 @@ actor JellyfinAPI {
         }
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         let (_, response) = try await self.session.data(for: request)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
@@ -1816,7 +1816,7 @@ actor JellyfinAPI {
     private func fetchItems(url: URL) async throws -> [JellyfinItem] {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         do {
             let (data, response) = try await self.session.data(for: request)
@@ -1841,7 +1841,7 @@ actor JellyfinAPI {
     private func fetchItemsArray(url: URL) async throws -> [JellyfinItem] {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(authorizationHeader(), forHTTPHeaderField: "X-Emby-Authorization")
+        request.setValue(authorizationHeader(), forHTTPHeaderField: "Authorization")
 
         do {
             let (data, response) = try await self.session.data(for: request)
@@ -1986,7 +1986,7 @@ actor JellyfinAPI {
         request.timeoutInterval = 15
         request.setValue(
             authorizationHeaderBase() + ", Token=\"\(token)\"",
-            forHTTPHeaderField: "X-Emby-Authorization")
+            forHTTPHeaderField: "Authorization")
 
         do {
             let (data, response) = try await self.session.data(for: request)
@@ -2035,7 +2035,7 @@ actor JellyfinAPI {
             request.timeoutInterval = 10
             request.setValue(
                 authorizationHeaderBase() + ", Token=\"\(token)\"",
-                forHTTPHeaderField: "X-Emby-Authorization")
+                forHTTPHeaderField: "Authorization")
 
             do {
                 let (_, response) = try await self.session.data(for: request)
