@@ -182,10 +182,10 @@ struct PersonFilmographyView: View {
                 spacing: 30
             ) {
                 ForEach(items) { item in
-                    Button(action: { onItemSelected?(item) }) {
-                        StandardMediaCard(item: item, style: .standard)
-                    }
-                    .buttonStyle(.plain)
+                    StandardMediaCard(
+                        item: item, style: .standard,
+                        onDetail: { onItemSelected?(item) }
+                    )
                 }
             }
             .padding(40)

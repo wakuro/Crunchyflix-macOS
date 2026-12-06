@@ -44,6 +44,22 @@
         <true/>
     </dict>
 
+    <!-- Mise à jour Sparkle. Le canal reste inactif si les deux valeurs de build sont vides. -->
+    <key>SUFeedURL</key>
+    <string>$(CRUNCHYFLIX_UPDATE_FEED_URL)</string>
+    <key>SUPublicEDKey</key>
+    <string>$(CRUNCHYFLIX_UPDATE_PUBLIC_ED_KEY)</string>
+    <key>SUEnableInstallerLauncherService</key>
+    <true/>
+    <key>SUVerifyUpdateBeforeExtraction</key>
+    <true/>
+    <key>SURequireSignedFeed</key>
+    <true/>
+    <key>SUEnableAutomaticChecks</key>
+    <false/>
+    <key>SUAllowsAutomaticUpdates</key>
+    <false/>
+
     <!-- Découverte du serveur sur le réseau local -->
     <key>NSLocalNetworkUsageDescription</key>
     <string>Crunchyflix se connecte à ton serveur Jellyfin sur le réseau local.</string>

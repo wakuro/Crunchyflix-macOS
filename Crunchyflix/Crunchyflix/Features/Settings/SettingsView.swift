@@ -111,7 +111,7 @@ struct SettingsView: View {
                     .frame(width: 285)
 
                 Rectangle()
-                    .fill(Color.white.opacity(0.07))
+                    .fill(ThemeManager.shared.currentSkin == .obsidian ? Color.skinDivider : Color.white.opacity(0.07))
                     .frame(width: 1)
 
                 detailPane
@@ -624,62 +624,70 @@ struct ThemeSection: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 12) {
-                sectionLabel("Couleur d'accent")
+            if selectedSkin == .obsidian {
+                ObsidianAppearanceSettings(prefs: ThemeManager.shared.obsidian)
+            } else {
+                cinemaAccentSettings
+            }
+        }
+    }
 
-                Text(selectedSkin.summary)
-                    .font(.clashDisplay(.regular, size: 12))
-                    .foregroundColor(.textTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private var cinemaAccentSettings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel("Couleur d'accent")
 
-                LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible()), count: 4),
-                    spacing: 12
-                ) {
-                    ForEach(selectedSkin.themes) { theme in
-                        ThemeCard(
-                            theme: theme,
-                            isSelected: selectedTheme.id == theme.id,
-                            onSelect: {
-                                withAnimation(.spring(response: 0.3)) {
-                                    selectedTheme = theme
-                                    ThemeManager.shared.currentTheme = theme
-                                }
+            Text(selectedSkin.summary)
+                .font(.clashDisplay(.regular, size: 12))
+                .foregroundColor(.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible()), count: 4),
+                spacing: 12
+            ) {
+                ForEach(selectedSkin.themes) { theme in
+                    ThemeCard(
+                        theme: theme,
+                        isSelected: selectedTheme.id == theme.id,
+                        onSelect: {
+                            withAnimation(.spring(response: 0.3)) {
+                                selectedTheme = theme
+                                ThemeManager.shared.currentTheme = theme
                             }
-                        )
-                    }
+                        }
+                    )
                 }
             }
+        }
 
-            HStack(spacing: 16) {
-                Text("Aperçu")
-                    .font(.clashDisplay(.medium, size: 13))
-                    .foregroundColor(.textSecondary)
+        HStack(spacing: 16) {
+            Text("Aperçu")
+                .font(.clashDisplay(.medium, size: 13))
+                .foregroundColor(.textSecondary)
 
-                HStack(spacing: 10) {
-                    SakuraLogo(size: 28, petalColor: selectedTheme.accentColor)
-                    Text("Crunchyflix")
-                        .font(.clashDisplay(.bold, size: 18))
-                        .foregroundColor(selectedTheme.accentColor)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(selectedSkin.palette.surface)
-                .clipShape(
-                    RoundedRectangle(cornerRadius: selectedSkin.palette.panelCornerRadius)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: selectedSkin.palette.panelCornerRadius)
-                        .stroke(
-                            LinearGradient(
-                                colors: [
-                                    .white.opacity(selectedSkin.palette.borderTopAlpha),
-                                    .white.opacity(selectedSkin.palette.borderBottomAlpha),
-                                ],
-                                startPoint: .top, endPoint: .bottom
-                            ), lineWidth: 1)
-                )
+            HStack(spacing: 10) {
+                SakuraLogo(size: 28, petalColor: selectedTheme.accentColor)
+                Text("Crunchyflix")
+                    .font(.clashDisplay(.bold, size: 18))
+                    .foregroundColor(selectedTheme.accentColor)
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(selectedSkin.palette.surface)
+            .clipShape(
+                RoundedRectangle(cornerRadius: selectedSkin.palette.panelCornerRadius)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: selectedSkin.palette.panelCornerRadius)
+                    .stroke(
+                        LinearGradient(
+                            colors: [
+                                .white.opacity(selectedSkin.palette.borderTopAlpha),
+                                .white.opacity(selectedSkin.palette.borderBottomAlpha),
+                            ],
+                            startPoint: .top, endPoint: .bottom
+                        ), lineWidth: 1)
+            )
         }
     }
 
@@ -1005,6 +1013,8 @@ struct CacheSection: View {
 // MARK: - À propos
 
 struct AboutSection: View {
+    @ObservedObject private var updater = AppUpdater.shared
+
     private var version: String {
         let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
@@ -1019,6 +1029,31 @@ struct AboutSection: View {
                 SettingsInfoRow(label: "Moteur de lecture", value: PlayerType.preferred.rawValue)
                 SettingsRowDivider()
                 SettingsInfoRow(label: "Interface", value: "SwiftUI")
+            }
+
+            SettingsCard {
+                SettingsInfoRow(
+                    label: "Mises à jour",
+                    value: updater.isConfigured ? "Canal configuré" : "Canal non configuré"
+                )
+                if updater.isConfigured {
+                    SettingsRowDivider()
+                    SettingsToggleRow(
+                        isOn: Binding(get: { updater.automaticallyChecksForUpdates },
+                                      set: updater.setAutomaticallyChecksForUpdates),
+                        title: "Vérifier automatiquement",
+                        description: "La recherche ne télécharge ni n’installe de nouvelle version sans ton accord."
+                    )
+                    SettingsRowDivider()
+                    HStack {
+                        Spacer()
+                        CheckForUpdatesButton()
+                    }
+                    .padding(.vertical, 12)
+                } else {
+                    SettingsNote(icon: "arrow.triangle.2.circlepath", text: "Cette version ne dispose pas d’un canal de mise à jour configuré.")
+                        .padding(.vertical, 8)
+                }
             }
 
             // Le lien « Code source » pointait sur https://github.com, la page

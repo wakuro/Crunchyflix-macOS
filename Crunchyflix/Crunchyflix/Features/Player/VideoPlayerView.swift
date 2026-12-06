@@ -172,6 +172,9 @@ struct VideoPlayerView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
+        .transformEnvironment(\.colorScheme) { scheme in
+            if ThemeManager.shared.currentSkin == .obsidian { scheme = .dark }
+        }
         .ignoresSafeArea()
         // Lifecycle
         .onAppear {
@@ -309,7 +312,7 @@ struct VideoPlayerView: View {
             VStack(spacing: 20) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.clashDisplay(.regular, size: 50))
-                    .foregroundColor(.appAccent)
+                    .foregroundColor(.playerAccent)
 
                 Text("Erreur de lecture")
                     .font(.clashDisplay(.bold, size: 24))

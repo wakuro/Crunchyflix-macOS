@@ -110,7 +110,7 @@ struct ProfileSelectionView: View {
 
     private var backgroundGradient: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            (ThemeManager.shared.currentSkin == .obsidian ? Color.appBackground : .black).ignoresSafeArea()
 
             LinearGradient(
                 colors: [
@@ -124,7 +124,7 @@ struct ProfileSelectionView: View {
             .ignoresSafeArea()
 
             RadialGradient(
-                colors: [Color.clear, Color.black.opacity(0.3)],
+                colors: [Color.clear, Color.black.opacity(ThemeManager.shared.currentSkin == .obsidian && ThemeManager.shared.obsidianScheme == .light ? 0.06 : 0.3)],
                 center: .center,
                 startRadius: 200,
                 endRadius: 600
@@ -471,7 +471,7 @@ struct ProfileSelectionView: View {
 
                 Text(user.name)
                     .font(.clashDisplay(.semibold, size: 24))
-                    .foregroundColor(.white)
+                    .foregroundColor(ThemeManager.shared.currentSkin == .obsidian ? .textPrimary : .white)
 
                 VStack(spacing: 12) {
                     SecureField("Mot de passe", text: $password)
@@ -553,14 +553,16 @@ struct ProfileSelectionView: View {
                 }
             }
             .padding(48)
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(Color(white: 0.1))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(Color.white.opacity(0.1), lineWidth: 1)
-                    )
-            )
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 20)
+                if ThemeManager.shared.currentSkin == .obsidian {
+                    ObsidianGlassBackground().clipShape(shape)
+                        .overlay(shape.strokeBorder(Color.skinDivider, lineWidth: 1))
+                } else {
+                    shape.fill(Color(white: 0.1))
+                        .overlay(shape.stroke(Color.white.opacity(0.1), lineWidth: 1))
+                }
+            }
             .shadow(color: .black.opacity(0.5), radius: 30, x: 0, y: 10)
         }
     }

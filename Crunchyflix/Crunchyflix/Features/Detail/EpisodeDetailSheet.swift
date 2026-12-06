@@ -58,8 +58,10 @@ struct EpisodeDetailSheet: View {
                 detailsColumn
                     .frame(maxWidth: .infinity)
             }
-            .background(.ultraThinMaterial)
-            .background(Color.glassSurface.opacity(0.6))
+            .background {
+                if ThemeManager.shared.currentSkin == .obsidian { ObsidianGlassBackground() }
+                else { Rectangle().fill(.ultraThinMaterial).background(Color.glassSurface.opacity(0.6)) }
+            }
             .clipShape(RoundedRectangle(cornerRadius: 20))
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
@@ -266,12 +268,12 @@ struct EpisodeDetailSheet: View {
         icon: String,
         label: String,
         value: String,
-        tint: Color = .textTertiary
+        tint: Color? = nil
     ) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.system(size: 11))
-                .foregroundColor(tint)
+                .foregroundColor(tint ?? .textTertiary)
                 .frame(width: 14)
 
             Text(label)

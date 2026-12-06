@@ -108,6 +108,9 @@ struct TopNavigationBar: View {
         .padding(.vertical, 6)
         .padding(.horizontal, 6)
         .frame(width: 200, alignment: .leading)
+        .background {
+            if isObsidian { ObsidianGlassBackground() }
+        }
     }
 
     var body: some View {
@@ -220,8 +223,8 @@ struct TopNavigationBar: View {
                     // au-dessus), un liseré directionnel, et un reflet
                     // spéculaire sur la moitié haute. Le fond plat + liseré
                     // accentué que j'avais mis avant n'a pas ce relief.
-                    Capsule()
-                        .fill(ThemeManager.shared.palette.elevatedSurface)
+                    ObsidianGlassBackground()
+                        .clipShape(Capsule())
                         .overlay(
                             Capsule().fill(
                                 LinearGradient(

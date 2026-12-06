@@ -84,7 +84,7 @@ struct PlayerProgressBarView: View {
                 RoundedRectangle(cornerRadius: 4)
                     .fill(
                         LinearGradient(
-                            colors: [Color.appAccent, Color.appAccent.opacity(0.8)],
+                            colors: [Color.playerAccent, Color.playerAccent.opacity(0.8)],
                             startPoint: .leading,
                             endPoint: .trailing
                         )
@@ -96,7 +96,7 @@ struct PlayerProgressBarView: View {
                             : PlayerMetrics.progressBarHeight
                     )
                     .shadow(
-                        color: Color.appAccent.opacity(0.5),
+                        color: Color.playerAccent.opacity(0.5),
                         radius: isHoveringProgress || isDragging ? 8 : 4
                     )
 
@@ -284,7 +284,7 @@ struct CenterPlayPauseButton: View {
             ZStack {
                 // Glow effect
                 Circle()
-                    .fill(Color.appAccent.opacity(isHovering ? 0.3 : 0.15))
+                    .fill(Color.playerAccent.opacity(isHovering ? 0.3 : 0.15))
                     .frame(width: PlayerMetrics.largeButtonSize + 20)
                     .blur(radius: 15)
 
@@ -411,7 +411,7 @@ struct NextEpisodeOverlayView: View {
                     if AppSettings.autoPlayNextEpisode {
                         Text("Lecture dans \(countdown)s...")
                             .font(.clashDisplay(.regular, size: 13))
-                            .foregroundColor(.appAccent)
+                            .foregroundColor(.playerAccent)
                     }
                 }
 
@@ -428,7 +428,7 @@ struct NextEpisodeOverlayView: View {
                         .foregroundColor(.black)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(Color.appAccent, in: Capsule())
+                        .background(Color.playerAccent, in: Capsule())
                     }
                     .buttonStyle(.plain)
 
@@ -498,7 +498,7 @@ struct TrackMenuOverlay: View {
 
                                     if track.id == currentIndex {
                                         Image(systemName: "checkmark")
-                                            .foregroundColor(.appAccent)
+                                            .foregroundColor(.playerAccent)
                                     }
                                 }
                                 .padding(.horizontal, 16)
@@ -578,7 +578,7 @@ struct SettingsMenuOverlay: View {
                                     .padding(.vertical, 8)
                                     .background(
                                         currentSpeed == speed
-                                            ? Color.appAccent
+                                            ? Color.playerAccent
                                             : Color.white.opacity(0.1),
                                         in: Capsule()
                                     )

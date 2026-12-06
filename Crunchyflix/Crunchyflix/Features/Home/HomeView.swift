@@ -647,10 +647,10 @@ struct HeroContentOverlay: View {
                         Text("Lecture")
                             .font(.clashDisplay(.semibold, size: 17))
                     }
-                    .foregroundColor(.cinemaBlack)
+                    .foregroundColor(ThemeManager.shared.currentSkin == .obsidian ? Color(hex: 0x191218) : .cinemaBlack)
                     .padding(.horizontal, 22)
                     .padding(.vertical, 12)
-                    .background(Color.appAccent, in: Capsule())
+                    .background(Color.mediaAccent, in: Capsule())
                 }
                 .buttonStyle(.plain)
 

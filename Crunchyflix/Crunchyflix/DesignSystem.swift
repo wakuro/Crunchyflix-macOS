@@ -42,15 +42,38 @@ class ThemeManager {
 
     var currentTheme: AppTheme {
         didSet {
-            UserDefaults.standard.set(
-                currentTheme.id, forKey: Self.themeKey(for: currentSkin))
+            // Obsidian's legacy key is migration input, never write it on a skin switch.
+            if currentSkin == .cinema {
+                UserDefaults.standard.set(currentTheme.id, forKey: Self.themeKey(for: .cinema))
+            }
         }
     }
 
     /// Jetons visuels du skin actif.
-    var palette: SkinPalette { currentSkin.palette }
+    let obsidian = ObsidianPreferences()
+    var systemScheme: ColorScheme = .dark
+    var increasedContrast = false
+    var reducedTransparency = false
+    var obsidianScheme: ColorScheme { obsidian.mode.resolve(systemScheme) }
+    var obsidianFamily: ObsidianFamily { obsidian.family(obsidianScheme) }
+    var effectiveContrast: Double { increasedContrast ? 150 : obsidian.contrast }
+    var tokens: ObsidianTokens { obsidianFamily.tokens(obsidianScheme, contrast: effectiveContrast) }
+    var palette: SkinPalette {
+        let geometry = currentSkin.palette
+        guard currentSkin == .obsidian else { return geometry }
+        let t = tokens
+        return SkinPalette(background: Color(hex: t.background), surface: Color(hex: t.surface),
+                           elevatedSurface: Color(hex: t.elevated), interactiveSurface: Color(hex: t.interactive),
+                           divider: Color(hex: t.divider), surfaceOpacity: reducedTransparency ? 1 : obsidian.glass / 100,
+                           borderTopAlpha: effectiveContrast / 400, borderBottomAlpha: effectiveContrast / 950,
+                           cardCornerRadius: geometry.cardCornerRadius, panelCornerRadius: geometry.panelCornerRadius,
+                           mediaCornerRadius: geometry.mediaCornerRadius, shadowOpacity: geometry.shadowOpacity,
+                           shadowRadius: geometry.shadowRadius)
+    }
 
-    var accentColor: Color { currentTheme.accentColor }
+    var accentColor: Color { currentSkin == .obsidian ? Color(hex: tokens.accent) : currentTheme.accentColor }
+    /// A media overlay always sits on dark artwork/scrim, not on the interface background.
+    var mediaAccent: Color { currentSkin == .obsidian ? obsidianFamily.highlight : accentColor }
 
     private static func storedTheme(for skin: AppSkin) -> AppTheme {
         let stored = UserDefaults.standard.string(forKey: themeKey(for: skin)) ?? ""
@@ -118,19 +141,22 @@ extension Color {
 
     // MARK: - Text Colors
     /// Text Primary - #FFFFFF 100%
-    static let textPrimary = Color.white
+    @MainActor static var textPrimary: Color {
+        let t = ThemeManager.shared
+        return t.currentSkin == .obsidian ? Color(hex: t.tokens.primary) : .white
+    }
 
-    /// Text Secondary - #EBEBF5 60%
-    static let textSecondary = Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255).opacity(0.6)
+    @MainActor static var textSecondary: Color {
+        let t = ThemeManager.shared
+        return t.currentSkin == .obsidian ? Color(hex: t.tokens.secondary) : Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.6)
+    }
 
-    /// Text Tertiary - #EBEBF5 55%
-    ///
-    /// Était à 30 % d'opacité, soit un gris effectif #535356 sur le fond #121212 :
-    /// 2,44:1, sous le seuil WCAG AA (4,5:1) et même sous celui du grand texte
-    /// (3:1) — alors que c'est la couleur des textes de 11 à 13 pt (années, notes,
-    /// légendes, états vides). À 55 %, le ratio remonte à ~5,4:1 (UI-01).
-    static let textTertiary = Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255)
-        .opacity(0.55)
+    @MainActor static var textTertiary: Color {
+        let t = ThemeManager.shared
+        return t.currentSkin == .obsidian ? Color(hex: t.tokens.tertiary) : Color(red: 235/255, green: 235/255, blue: 245/255).opacity(0.55)
+    }
+    @MainActor static var mediaAccent: Color { ThemeManager.shared.mediaAccent }
+    @MainActor static var playerAccent: Color { ThemeManager.shared.currentTheme.accentColor }
 
     // MARK: - Statuts
     /// Avertissement — ambre lisible sur fond sombre (~7,7:1)
@@ -148,13 +174,21 @@ struct CinemaGlassModifier: ViewModifier {
     var addShadow: Bool = true
 
     func body(content: Content) -> some View {
-        let palette = ThemeManager.shared.palette
+        let theme = ThemeManager.shared
+        let palette = theme.palette
         let radius = cornerRadius ?? palette.panelCornerRadius
+        let edge: Color = theme.currentSkin == .obsidian && theme.obsidianScheme == .light ? .black : .white
 
         return
             content
-            .background(.ultraThinMaterial)  // Flou natif macOS
-            .background(palette.surface.opacity(palette.surfaceOpacity))
+            .background {
+                if ThemeManager.shared.currentSkin == .obsidian {
+                    ObsidianGlassBackground()
+                } else {
+                    Rectangle().fill(.ultraThinMaterial)
+                        .background(palette.surface.opacity(palette.surfaceOpacity))
+                }
+            }
             .cornerRadius(radius)
             .overlay(
                 // Bordure du skin. Sur « Obsidian Remote » elle est dégradée —
@@ -165,8 +199,8 @@ struct CinemaGlassModifier: ViewModifier {
                     .stroke(
                         LinearGradient(
                             colors: [
-                                .white.opacity(palette.borderTopAlpha),
-                                .white.opacity(palette.borderBottomAlpha),
+                                edge.opacity(palette.borderTopAlpha),
+                                edge.opacity(palette.borderBottomAlpha),
                             ],
                             startPoint: .top,
                             endPoint: .bottom

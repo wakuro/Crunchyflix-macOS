@@ -9,10 +9,16 @@ import SwiftUI
 
 struct RootView: View {
 
+    @Environment(\.colorScheme) private var systemScheme
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
     @State private var coordinator = AppCoordinator()
     @State private var networkMonitor = NetworkMonitor.shared
 
     var body: some View {
+        let theme = ThemeManager.shared
+        let obsidianScheme = theme.currentSkin == .obsidian ? theme.obsidian.mode.resolve(systemScheme) : nil
         ZStack {
             // Background (always visible)
             VisionBackgroundView()
@@ -62,6 +68,15 @@ struct RootView: View {
         }
         .environment(coordinator)
         .environment(networkMonitor)
+        // Observe the host *outside* the override. Switching back to System must
+        // see macOS even when this subtree was forced into the opposite scheme.
+        .transformEnvironment(\.colorScheme) { scheme in
+            if let obsidianScheme { scheme = obsidianScheme }
+        }
+        .tint(obsidianScheme == nil ? nil : theme.accentColor)
+        .onChange(of: systemScheme, initial: true) { _, value in ThemeManager.shared.systemScheme = value }
+        .onChange(of: systemContrast, initial: true) { _, value in ThemeManager.shared.increasedContrast = value == .increased }
+        .onChange(of: reduceTransparency, initial: true) { _, value in ThemeManager.shared.reducedTransparency = value }
     }
 }
 

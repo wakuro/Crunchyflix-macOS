@@ -541,11 +541,6 @@ struct LibraryView: View {
                                 }
                             }
                         )
-                        .onTapGesture {
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
-                                selectedItem = item
-                            }
-                        }
                     }
                 }
                 .padding(.horizontal, 40)
@@ -573,11 +568,6 @@ struct LibraryView: View {
                         }
                     }
                 )
-                .onTapGesture {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
-                        selectedItem = item
-                    }
-                }
                 // Charge la page suivante à l'approche du bas de la grille (PRF-06)
                 .task {
                     await viewModel.loadMoreItemsIfNeeded(currentItem: item)

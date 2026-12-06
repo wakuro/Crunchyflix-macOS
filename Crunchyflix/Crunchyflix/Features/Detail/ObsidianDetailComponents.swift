@@ -94,7 +94,7 @@ struct ObsidianDetailHeader: View {
             .clipShape(RoundedRectangle(cornerRadius: heroCornerRadius))
             .overlay(
                 RoundedRectangle(cornerRadius: heroCornerRadius)
-                    .stroke(Color.appAccent.opacity(0.9), lineWidth: 1.5)
+                    .stroke(Color.mediaAccent.opacity(0.9), lineWidth: 1.5)
             )
             .shadow(color: .black.opacity(0.5), radius: 30, y: 15)
         }
@@ -140,10 +140,10 @@ struct ObsidianDetailHeader: View {
                     Text(String(format: "%.1f", rating).replacingOccurrences(of: ".", with: ","))
                         .font(.clashDisplay(.semibold, size: 16))
                 }
-                .foregroundColor(.appAccent)
+                .foregroundColor(Color(hex: 0x191218))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(Color.appAccent.opacity(0.16), in: RoundedRectangle(cornerRadius: 10))
+                .background(Color.mediaAccent, in: RoundedRectangle(cornerRadius: 10))
 
                 separator
             }
@@ -162,20 +162,20 @@ struct ObsidianDetailHeader: View {
     private func metaText(_ text: String) -> some View {
         Text(text)
             .font(.clashDisplay(.regular, size: 17))
-            .foregroundColor(.textSecondary)
+            .foregroundColor(.white)
     }
 
     private var separator: some View {
         Text("·")
             .font(.clashDisplay(.regular, size: 17))
-            .foregroundColor(.textTertiary)
+            .foregroundColor(.white.opacity(0.85))
     }
 
     private func synopsis(_ overview: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(overview)
                 .font(.clashDisplay(.regular, size: 16))
-                .foregroundColor(.textSecondary)
+                .foregroundColor(.white)
                 .lineSpacing(6)
                 .lineLimit(vm.isOverviewExpanded ? nil : 3)
                 .multilineTextAlignment(.leading)
@@ -186,7 +186,7 @@ struct ObsidianDetailHeader: View {
                 withAnimation(.easeInOut(duration: 0.25)) { vm.isOverviewExpanded.toggle() }
             }
             .font(.clashDisplay(.medium, size: 15))
-            .foregroundColor(.appAccent)
+            .foregroundColor(.white)
             .buttonStyle(.plain)
         }
         .frame(maxWidth: infoMaxWidth, alignment: .leading)
@@ -212,10 +212,10 @@ struct ObsidianDetailHeader: View {
                     Text("Lecture")
                         .font(.clashDisplay(.semibold, size: 15))
                 }
-                .foregroundColor(Color(hex: 0x0F0A0A))
+                .foregroundColor(Color(hex: 0x191218))
                 .padding(.horizontal, 26)
                 .padding(.vertical, 14)
-                .background(Color.appAccent, in: RoundedRectangle(cornerRadius: 14))
+                .background(Color.mediaAccent, in: RoundedRectangle(cornerRadius: 14))
                 .overlay(
                     // Reflet spéculaire : simule le dégradé 3 tons de
                     // `SpatialButton` (accent éclairci → accent → accent) en
@@ -254,11 +254,13 @@ struct ObsidianDetailHeader: View {
             Button(action: toggleFavorite) {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.system(size: 18))
-                    .foregroundColor(isFavorite ? .appAccent : .textPrimary)
+                    .foregroundColor(.white)
                     .frame(width: 52, height: 52)
-                    .cinemaGlassStyle(radius: 26)
+                    .background(Color.black.opacity(0.88), in: Circle())
+                    .overlay(Circle().strokeBorder(.white.opacity(0.8), lineWidth: 1))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(isFavorite ? "Retirer des favoris" : "Ajouter aux favoris")
             .scaleEffect(favoriteScale)
         }
     }
@@ -397,12 +399,77 @@ struct ObsidianEpisodeCard: View {
 
     @State private var isHovered = false
     @State private var isMarkedPlayed: Bool? = nil
+    @State private var playFocused = false
+    @FocusState private var cardFocused: Bool
 
     private var isWatched: Bool {
         isMarkedPlayed ?? (episode.userData?.played ?? false)
     }
 
     var body: some View {
+        ZStack(alignment: .topLeading) {
+            Button(action: onPlay) {
+                cardContent
+            }
+            .buttonStyle(.plain)
+            .focused($cardFocused)
+            .accessibilityLabel(episode.accessibilityDescription)
+            .accessibilityHint("Lance l'épisode")
+            .accessibilityAction(named: Text("Voir les détails")) { onDetail() }
+            .overlay {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(.black, lineWidth: 4)
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(.white, lineWidth: 2))
+                    .opacity(cardFocused ? 1 : 0)
+                    .allowsHitTesting(false)
+            }
+
+            GeometryReader { geo in
+                let mediaRadius = ThemeManager.shared.palette.mediaCornerRadius
+                let inset: CGFloat = 8
+                let thumbnailWidth = max(0, geo.size.width - 20)
+                let thumbnailHeight = thumbnailWidth * 9 / 16
+                VStack {
+                    Spacer(minLength: 0)
+                    ObsidianPlayButton(
+                        title: episode.progressValue > 0 ? "Reprendre" : "Regarder",
+                        radius: obsidianActionRadius(mediaRadius: mediaRadius, inset: inset, height: 36),
+                        action: onPlay,
+                        onFocusChange: { playFocused = $0 }
+                    )
+                    .padding(.horizontal, inset)
+                    .padding(.bottom, episode.progressValue > 0 ? 11 : 8)
+                }
+                .frame(width: thumbnailWidth, height: thumbnailHeight)
+                .background(alignment: .bottom) {
+                    LinearGradient(colors: [.clear, .black.opacity(0.86)],
+                                   startPoint: .center, endPoint: .bottom)
+                        .padding(.bottom, episode.progressValue > 0 ? 3 : 0)
+                        .allowsHitTesting(false)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: mediaRadius, style: .continuous))
+                .offset(x: 10, y: 10)
+                .obsidianActionVisibility(isHovered || cardFocused || playFocused)
+            }
+        }
+        .onHover { isHovered = $0 }
+        .contextMenu {
+            Button(action: onPlay) {
+                Label(episode.progressValue > 0 ? "Reprendre" : "Lire", systemImage: "play.fill")
+            }
+            Button(action: onDetail) {
+                Label("Voir les détails", systemImage: "info.circle")
+            }
+            Divider()
+            Button(action: markPlayed) { Label("Marquer comme vu", systemImage: "eye") }
+            Button(action: markUnplayed) {
+                Label("Marquer comme non vu", systemImage: "eye.slash")
+            }
+        }
+    }
+
+    private var cardContent: some View {
         VStack(alignment: .leading, spacing: 10) {
             thumbnail
 
@@ -442,27 +509,6 @@ struct ObsidianEpisodeCard: View {
         .cinemaGlassStyle(radius: 14, shadow: false)
         .brightness(isHovered ? 0.03 : 0)
         .contentShape(Rectangle())
-        .onHover { isHovered = $0 }
-        .onTapGesture { onPlay() }
-        .contextMenu {
-            Button(action: onPlay) {
-                Label(episode.progressValue > 0 ? "Reprendre" : "Lire", systemImage: "play.fill")
-            }
-            Button(action: onDetail) {
-                Label("Voir les détails", systemImage: "info.circle")
-            }
-            Divider()
-            Button(action: markPlayed) { Label("Marquer comme vu", systemImage: "eye") }
-            Button(action: markUnplayed) {
-                Label("Marquer comme non vu", systemImage: "eye.slash")
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(episode.accessibilityDescription)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityHint("Lance l'épisode")
-        .accessibilityAction { onPlay() }
-        .accessibilityAction(named: Text("Voir les détails")) { onDetail() }
     }
 
     private var thumbnail: some View {
@@ -476,13 +522,15 @@ struct ObsidianEpisodeCard: View {
                 // Pastille de lecture, comme sur mobile : toujours présente,
                 // elle se renforce au survol plutôt que d'apparaître d'un coup.
                 Circle()
-                    .fill(Color.black.opacity(isHovered ? 0.55 : 0.35))
+                    .fill(Color.black.opacity(0.78))
                     .frame(width: 38, height: 38)
                     .overlay(
                         Image(systemName: "play.fill")
                             .font(.system(size: 14))
                             .foregroundColor(.white)
                     )
+                    .opacity(isHovered || cardFocused || playFocused ? 0 : 1)
+                    .accessibilityHidden(true)
 
                 if episode.progressValue > 0 {
                     VStack {
@@ -490,7 +538,7 @@ struct ObsidianEpisodeCard: View {
                         ZStack(alignment: .leading) {
                             Rectangle().fill(Color.white.opacity(0.25))
                             Rectangle()
-                                .fill(Color.appAccent)
+                                .fill(Color.mediaAccent)
                                 .frame(width: geo.size.width * episode.progressValue)
                         }
                         .frame(height: 3)
@@ -499,7 +547,7 @@ struct ObsidianEpisodeCard: View {
             }
         }
         .aspectRatio(16.0 / 9.0, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: ThemeManager.shared.palette.mediaCornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: ThemeManager.shared.palette.mediaCornerRadius, style: .continuous))
     }
 
     private var watchedIndicator: some View {

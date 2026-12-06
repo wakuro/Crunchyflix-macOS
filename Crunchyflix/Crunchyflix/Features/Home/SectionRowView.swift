@@ -47,18 +47,15 @@ struct SectionRowView: View {
                             ContinueWatchingCard(
                                 item: item,
                                 onTap: { onItemTap?(item) },
-                                onPlay: { onItemPlay?(item) }
+                                onPlay: onItemPlay.map { play in { play(item) } }
                             )
                         } else {
                             StandardMediaCard(
                                 item: item,
                                 style: section.style,
-                                onPlay: { onItemPlay?(item) },
-                                onDetail: { onItemTap?(item) }
+                                onPlay: onItemPlay.map { play in { play(item) } },
+                                onDetail: onItemTap.map { detail in { detail(item) } }
                             )
-                            .onTapGesture {
-                                onItemTap?(item)
-                            }
                         }
                     }
                 }
@@ -85,8 +82,10 @@ struct ContinueWatchingCard: View {
 
     let item: JellyfinItem
     var onTap: () -> Void = {}
-    var onPlay: () -> Void = {}
+    var onPlay: (() -> Void)? = nil
     @State private var isHovered = false
+    @State private var playFocused = false
+    @FocusState private var cardFocused: Bool
     @State private var isMarkedPlayed: Bool? = nil  // For instant UI update
 
     // Horizontal card dimensions (16:9 for episode thumbnails)
@@ -94,6 +93,16 @@ struct ContinueWatchingCard: View {
     private let cardHeight: CGFloat = 180
 
     var body: some View {
+        Group {
+            if ThemeManager.shared.currentSkin == .obsidian {
+                obsidianBody
+            } else {
+                cinemaBody
+            }
+        }
+    }
+
+    private var cinemaBody: some View {
         VStack(alignment: .leading, spacing: 10) {
             // Thumbnail (landscape)
             ZStack {
@@ -212,7 +221,7 @@ struct ContinueWatchingCard: View {
             // pastille de survol ni détour par la fiche. La fiche reste
             // accessible par « Voir les détails » du menu contextuel.
             .onTapGesture {
-                onPlay()
+                onPlay?()
             }
         }
         .frame(width: cardWidth)  // Force fixed card width
@@ -224,10 +233,12 @@ struct ContinueWatchingCard: View {
         .contextMenu {
             // Libellé conforme à l'état réel : « Reprendre » n'a de sens que
             // si une progression existe (UX-09)
-            Button(action: onPlay) {
-                Label(
-                    item.progressValue > 0 ? "Reprendre" : "Lire",
-                    systemImage: "play.fill")
+            if let onPlay {
+                Button(action: onPlay) {
+                    Label(
+                        item.progressValue > 0 ? "Reprendre" : "Lire",
+                        systemImage: "play.fill")
+                }
             }
 
             // View details
@@ -245,6 +256,105 @@ struct ContinueWatchingCard: View {
             // Ce bouton appelle markUnplayed : il efface la progression, il ne
             // « retire » pas d'une liste. Le libellé le dit maintenant (UX-09).
             Button(action: { removeFromContinueWatching() }) {
+                Label("Marquer comme non vu", systemImage: "eye.slash")
+            }
+        }
+    }
+
+    private var obsidianBody: some View {
+        let radius = ThemeManager.shared.palette.mediaCornerRadius
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return ZStack(alignment: .bottom) {
+            Button(action: { onPlay?() }) {
+                ZStack(alignment: .bottom) {
+                    Group {
+                        if item.isEpisode {
+                            JellyfinImageView.episodeThumbnail(item: item, width: 400)
+                        } else {
+                            JellyfinImageView.backdrop(item: item, width: 400)
+                        }
+                    }
+                    .frame(width: cardWidth, height: cardHeight)
+                    .clipped()
+                    LinearGradient(colors: [.clear, .black.opacity(0.9)],
+                                   startPoint: .center, endPoint: .bottom)
+                    VStack(spacing: 0) {
+                        Spacer()
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.isEpisode ? (item.seriesName ?? item.name) : item.name)
+                                    .font(.clashDisplay(.semibold, size: 13))
+                                    .foregroundColor(.white).lineLimit(1)
+                                if item.isEpisode, let ep = item.formattedEpisode {
+                                    Text("\(ep) • \(item.name)")
+                                        .font(.clashDisplay(.regular, size: 11))
+                                        .foregroundColor(.white).lineLimit(1)
+                                } else if let duration = item.formattedDuration {
+                                    Text(duration).font(.clashDisplay(.regular, size: 11))
+                                        .foregroundColor(.white).lineLimit(1)
+                                }
+                            }
+                            Spacer()
+                            if let position = item.userData?.formattedPosition {
+                                Text(position).font(.clashDisplay(.medium, size: 11))
+                                    .foregroundColor(.white)
+                            }
+                        }
+                        .padding(.horizontal, 12).padding(.bottom, 8)
+                        if item.progressValue > 0 {
+                            GeometryReader { geo in
+                                ZStack(alignment: .leading) {
+                                    Color.white.opacity(0.4)
+                                    Color.mediaAccent.frame(width: geo.size.width * item.progressValue)
+                                }
+                            }
+                            .frame(height: 3)
+                        }
+                    }
+                }
+                .frame(width: cardWidth, height: cardHeight)
+                .clipShape(shape)
+                .overlay(shape.strokeBorder(.white.opacity(0.25), lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .focused($cardFocused)
+            .accessibilityLabel(item.accessibilityDescription)
+            .accessibilityHint(item.progressValue > 0 ? "Reprend la lecture" : "Lance la lecture")
+            .overlay {
+                shape.strokeBorder(.black, lineWidth: 4)
+                    .overlay(shape.strokeBorder(.white, lineWidth: 2))
+                    .opacity(cardFocused ? 1 : 0).allowsHitTesting(false)
+            }
+
+            if let onPlay {
+                ObsidianPlayButton(
+                    title: item.progressValue > 0 ? "Reprendre" : "Regarder",
+                    radius: obsidianActionRadius(mediaRadius: radius, inset: 8, height: 36),
+                    action: onPlay,
+                    onFocusChange: { playFocused = $0 }
+                )
+                .padding(.horizontal, 8)
+                .padding(.bottom, 58)
+                .background(alignment: .bottom) {
+                    LinearGradient(colors: [.clear, .black.opacity(0.75), .clear],
+                                   startPoint: .top, endPoint: .bottom)
+                        .allowsHitTesting(false)
+                }
+                .obsidianActionVisibility(isHovered || cardFocused || playFocused)
+            }
+        }
+        .frame(width: cardWidth, height: cardHeight)
+        .onHover { isHovered = $0 }
+        .contextMenu {
+            if let onPlay {
+                Button(action: onPlay) {
+                    Label(item.progressValue > 0 ? "Reprendre" : "Lire", systemImage: "play.fill")
+                }
+            }
+            Button(action: onTap) { Label("Voir les détails", systemImage: "info.circle") }
+            Divider()
+            Button(action: markAsWatched) { Label("Marquer comme vu", systemImage: "eye") }
+            Button(action: removeFromContinueWatching) {
                 Label("Marquer comme non vu", systemImage: "eye.slash")
             }
         }
@@ -293,6 +403,11 @@ struct StandardMediaCard: View {
     @State private var isMarkedPlayed: Bool? = nil  // nil = use item.userData, non-nil = override
     @State private var isFavorite: Bool = false
     @State private var favoriteScale: CGFloat = 1.0
+    @State private var playFocused = false
+    @State private var favoriteFocused = false
+    @State private var updatingFavorite = false
+    @FocusState private var detailFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var cardWidth: CGFloat {
         style == .large ? 240 : 200
@@ -328,6 +443,16 @@ struct StandardMediaCard: View {
     }
 
     var body: some View {
+        Group {
+            if ThemeManager.shared.currentSkin == .obsidian {
+                obsidianBody
+            } else {
+                cinemaBody.onTapGesture { onDetail?() }
+            }
+        }
+    }
+
+    private var cinemaBody: some View {
         VStack(alignment: .leading, spacing: 16) {
             // Poster Image
             ZStack {
@@ -559,6 +684,162 @@ struct StandardMediaCard: View {
         }
     }
 
+    private var obsidianBody: some View {
+        let radius = ThemeManager.shared.palette.mediaCornerRadius
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        let inset: CGFloat = 8
+        let actionRadius = obsidianActionRadius(mediaRadius: radius, inset: inset, height: 36)
+        let showActions = isHovered || detailFocused || playFocused || favoriteFocused
+        let hasProgress = item.progressValue > 0 && item.progressValue < 0.9
+
+        return Group {
+            if let onDetail {
+                Button(action: onDetail) { obsidianPoster(shape: shape, hasProgress: hasProgress) }
+                    .buttonStyle(.plain)
+                    .focused($detailFocused)
+                    .linkPointer()
+                    .accessibilityLabel(item.accessibilityDescription)
+                    .accessibilityHint("Ouvre la fiche")
+            } else {
+                obsidianPoster(shape: shape, hasProgress: hasProgress)
+            }
+        }
+        .overlay(alignment: .top) {
+            ZStack(alignment: .topLeading) {
+                if let onPlay {
+                    LinearGradient(colors: [.clear, .black.opacity(0.82)], startPoint: .center, endPoint: .bottom)
+                        .padding(.bottom, hasProgress ? 4 : 0)
+                        .allowsHitTesting(false)
+                        .opacity(showActions ? 1 : 0)
+
+                    VStack(spacing: 5) {
+                        if hasProgress, let position = item.userData?.formattedPosition {
+                            Text(position)
+                                .font(.clashDisplay(.medium, size: 11))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(.black.opacity(0.9), in: Capsule())
+                                .allowsHitTesting(false)
+                        }
+                        ObsidianPlayButton(title: item.progressValue > 0 ? "Reprendre" : "Regarder",
+                                           radius: actionRadius, action: onPlay,
+                                           onFocusChange: { playFocused = $0 })
+                    }
+                    .padding(.horizontal, inset)
+                    .padding(.bottom, inset + (hasProgress ? 4 : 0))
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .obsidianActionVisibility(showActions)
+                }
+
+                ObsidianFavoriteButton(isFavorite: isFavorite, radius: actionRadius,
+                                       action: toggleObsidianFavorite,
+                                       onFocusChange: { favoriteFocused = $0 })
+                    .padding(inset)
+                    .obsidianActionVisibility(showActions || isFavorite)
+
+                posterBadge.padding(inset)
+                    .frame(maxWidth: .infinity, alignment: .topTrailing)
+                    .allowsHitTesting(false)
+            }
+            .frame(width: cardWidth, height: cardHeight)
+            .clipShape(shape)
+            .obsidianActionFocus(detailFocused, radius: radius)
+        }
+        .onHover { isHovered = $0 }
+        .onAppear { isFavorite = item.userData?.isFavorite ?? false }
+        .onChange(of: item.userData?.isFavorite) { _, value in
+            if !updatingFavorite { isFavorite = value ?? false }
+        }
+        .contextMenu {
+            if let onPlay {
+                Button(action: onPlay) {
+                    Label(item.progressValue > 0 ? "Reprendre" : "Lire", systemImage: "play.fill")
+                }
+            }
+            if let onDetail {
+                Button(action: onDetail) { Label("Voir les détails", systemImage: "info.circle") }
+            }
+            Divider()
+            if isWatched {
+                Button(action: markAsUnwatched) { Label("Marquer comme non vu", systemImage: "eye.slash") }
+            } else {
+                Button(action: markAsWatched) { Label("Marquer comme vu", systemImage: "eye") }
+            }
+            Button(action: toggleObsidianFavorite) {
+                Label(isFavorite ? "Retirer des favoris" : "Ajouter aux favoris",
+                      systemImage: isFavorite ? "heart.slash" : "heart")
+            }
+        }
+    }
+
+    private func obsidianPoster(shape: RoundedRectangle, hasProgress: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SmartPosterView(item: item, width: Int(cardWidth * 2))
+                .frame(width: cardWidth, height: cardHeight)
+                .clipped()
+                .overlay(alignment: .bottom) {
+                    if hasProgress {
+                        GeometryReader { geo in
+                            ZStack(alignment: .leading) {
+                                Color.black.opacity(0.82)
+                                Color.mediaAccent.frame(width: geo.size.width * item.progressValue)
+                            }
+                        }.frame(height: 4)
+                    }
+                }
+                .clipShape(shape)
+                .overlay { shape.strokeBorder(.white.opacity(0.25), lineWidth: 1) }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(displayTitle)
+                    .font(.clashDisplay(.semibold, size: 14))
+                    .foregroundStyle(Color.textPrimary)
+                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    if let year = item.productionYear { Text(String(year)).foregroundStyle(Color.textTertiary) }
+                    if let rating = item.communityRating {
+                        Image(systemName: "star.fill").foregroundStyle(Color.appAccent)
+                        Text(String(format: "%.1f", rating)).foregroundStyle(Color.textSecondary)
+                    }
+                }.font(.clashDisplay(.regular, size: 12)).frame(minHeight: 16)
+            }.frame(width: cardWidth, height: 42, alignment: .topLeading)
+        }.contentShape(Rectangle())
+    }
+
+    @ViewBuilder private var posterBadge: some View {
+        if item.type == "Series", let count = item.userData?.unplayedItemCount, count > 0 {
+            Text("\(count)")
+                .font(.clashDisplay(.bold, size: 11))
+                .foregroundStyle(Color(hex: 0x191218))
+                .padding(.horizontal, 6).padding(.vertical, 3)
+                .background(Color.mediaAccent, in: Capsule())
+        } else if isWatched {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 22))
+                .foregroundStyle(.black, Color.successGreen)
+                .shadow(color: .black.opacity(0.5), radius: 3)
+        }
+    }
+
+    private func toggleObsidianFavorite() {
+        guard !updatingFavorite else { return }
+        updatingFavorite = true
+        let next = !isFavorite
+        isFavorite = next
+        Task { @MainActor in
+            defer { updatingFavorite = false }
+            do {
+                if next {
+                    try await JellyfinAPI.shared.addFavorite(itemId: item.id, userId: Session.userId)
+                } else {
+                    try await JellyfinAPI.shared.removeFavorite(itemId: item.id, userId: Session.userId)
+                }
+                NotificationCenter.default.post(name: FavoritesViewModel.favoritesChangedNotification, object: nil)
+            } catch {
+                isFavorite = !next
+            }
+        }
+    }
+
     // MARK: - Context Menu Actions
 
     private func markAsWatched() {
@@ -603,13 +884,17 @@ struct StandardMediaCard: View {
     /// Toggle from hover heart button (no parameter — uses @State isFavorite)
     private func toggleFavorite() {
         let newValue = !isFavorite
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+        if ThemeManager.shared.currentSkin == .obsidian && reduceMotion {
             isFavorite = newValue
-            favoriteScale = 1.3
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
-                favoriteScale = 1.0
+        } else {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+                isFavorite = newValue
+                favoriteScale = 1.3
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                    favoriteScale = 1.0
+                }
             }
         }
         toggleFavorite(add: newValue)

@@ -35,6 +35,8 @@ struct CrunchyflixApp: App {
     /// ⌘, sélectionne maintenant l'onglet Réglages de la fenêtre principale.
     @CommandsBuilder
     private var appCommands: some Commands {
+        CommandGroup(after: .appInfo) { CheckForUpdatesButton() }
+
         CommandGroup(replacing: .appSettings) {
             Button("Réglages…") {
                 NotificationCenter.default.post(name: .openSettings, object: nil)

@@ -187,11 +187,6 @@ struct FavoritesView: View {
                 }
             }
         )
-        .onTapGesture {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
-                selectedItem = item
-            }
-        }
         .contextMenu {
             Button(role: .destructive) {
                 Task { await viewModel.removeFavorite(item: item) }
