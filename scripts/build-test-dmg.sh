@@ -16,12 +16,13 @@ dmg="$work/delivery/Crunchyflix-1.1.0-test-arm64.dmg"
 xcodebuild -project Crunchyflix/Crunchyflix.xcodeproj -scheme Crunchyflix \
     -configuration Release -destination 'platform=macOS,arch=arm64' \
     -derivedDataPath "$work/build" -onlyUsePackageVersionsFromResolvedFile \
-    MACOSX_DEPLOYMENT_TARGET=26.0 MARKETING_VERSION=1.1.0 CURRENT_PROJECT_VERSION=2 \
+    ARCHS=arm64 MACOSX_DEPLOYMENT_TARGET=26.0 MARKETING_VERSION=1.1.0 CURRENT_PROJECT_VERSION=2 \
     CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
     CRUNCHYFLIX_UPDATE_FEED_URL= CRUNCHYFLIX_UPDATE_PUBLIC_ED_KEY= \
     MPV_PREFIX="$(brew --prefix mpv)" \
     'OTHER_LDFLAGS=$(inherited) -lmpv -Wl,-headerpad_max_install_names' build
 
+test "$(/usr/bin/lipo -archs "$app/Contents/MacOS/Crunchyflix")" = arm64
 /usr/bin/codesign -d --entitlements :- "$app" > "$work/app.xcent"
 python3 -I - "$app" "$work/app.xcent" <<'PY'
 import plistlib, sys
