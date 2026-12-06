@@ -135,7 +135,7 @@ def plan_mpv(exe, brew, minimum, read):
 
 
 def inspect(image):
-    subprocess.run(["/usr/bin/lipo", "-verify_arch", "arm64", str(image)], check=True)
+    subprocess.run(["/usr/bin/lipo", str(image), "-verify_arch", "arm64"], check=True)
     return parse_commands(subprocess.check_output(["/usr/bin/otool", "-arch", "arm64", "-l", str(image)], text=True))
 
 
