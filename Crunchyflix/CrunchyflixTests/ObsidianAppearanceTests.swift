@@ -71,10 +71,15 @@ private func checkObsidian(_ check: (Bool, String) -> Void) {
 }
 
 private func luminance(_ rgb: UInt32) -> Double {
-    let values = [16, 8, 0].map { Double((rgb >> $0) & 255) / 255 }.map {
-        $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4)
+    func channel(_ shift: Int) -> Double {
+        let component: UInt32 = (rgb >> shift) & 0xFF
+        let srgb = Double(component) / 255.0
+        return srgb <= 0.04045 ? srgb / 12.92 : pow((srgb + 0.055) / 1.055, 2.4)
     }
-    return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722
+    let red = channel(16)
+    let green = channel(8)
+    let blue = channel(0)
+    return red * 0.2126 + green * 0.7152 + blue * 0.0722
 }
 
 private func contrastRatio(_ x: Double, _ y: Double) -> Double {
