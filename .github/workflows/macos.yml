@@ -2,7 +2,7 @@ name: macOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ci/crunchyflix-dmg-*"]
   pull_request:
   workflow_dispatch:
 

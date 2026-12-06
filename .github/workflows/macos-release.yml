@@ -1,0 +1,81 @@
+name: macOS signed DMG and update
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version visible (ex. 1.1.0)'
+        required: true
+        type: string
+      build:
+        description: 'Build entier, strictement supérieur à la dernière version publiée'
+        required: true
+        type: string
+      first_release:
+        description: 'Premier flux Sparkle uniquement'
+        type: boolean
+        default: false
+      notes:
+        description: 'Notes de version (texte)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crunchyflix-macos-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 75
+    environment: macos-release
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_BUILD: ${{ inputs.build }}
+      RELEASE_NOTES: ${{ inputs.notes }}
+      FIRST_RELEASE: ${{ inputs.first_release }}
+      UPDATE_BASE_URL: ${{ vars.UPDATE_BASE_URL }}
+      UPDATE_PUBLIC_ED_KEY: ${{ vars.UPDATE_PUBLIC_ED_KEY }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate release configuration
+        run: bash scripts/release-macos.sh preflight
+      - name: Install build dependencies and test release scripts
+        run: |
+          xcodebuild -version
+          brew list --versions mpv || brew install mpv
+          scripts/bootstrap-macos.sh
+          python3 -B -m unittest discover -s scripts/tests -v
+      - name: Import Developer ID Application certificate
+        env:
+          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: bash scripts/release-macos.sh import-certificate
+      - name: Run app tests and build standalone app
+        run: bash scripts/release-macos.sh build
+      - name: Notarize, staple and verify app and DMG
+        env:
+          APPLE_NOTARY_KEY_BASE64: ${{ secrets.APPLE_NOTARY_KEY_BASE64 }}
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER: ${{ secrets.APPLE_NOTARY_ISSUER }}
+        run: bash scripts/release-macos.sh notarize
+      - name: Generate and verify update ZIP and signed appcast
+        env:
+          SPARKLE_PRIVATE_ED_KEY: ${{ secrets.SPARKLE_PRIVATE_ED_KEY }}
+        run: bash scripts/release-macos.sh update
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Crunchyflix-${{ inputs.version }}-${{ inputs.build }}-arm64
+          path: ${{ runner.temp }}/crunchyflix-release/delivery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
