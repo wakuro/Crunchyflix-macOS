@@ -15,6 +15,7 @@
 		AE99D5E52EF46CC500DB3491 /* StorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE99D5D32EF46CC500DB3491 /* StorageKeys.swift */; };
 		AEAD0C582EF750EA00E2644C /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = AEAD0C572EF750EA00E2644C /* Kingfisher */; };
 		AEAD0C5B2EF7511300E2644C /* VLCUI in Frameworks */ = {isa = PBXBuildFile; productRef = AEAD0C5A2EF7511300E2644C /* VLCUI */; };
+		D91B250A18C64733A8E20103 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D91B250A18C64733A8E20102 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +72,7 @@
 			files = (
 				AEAD0C5B2EF7511300E2644C /* VLCUI in Frameworks */,
 				AEAD0C582EF750EA00E2644C /* Kingfisher in Frameworks */,
+				D91B250A18C64733A8E20103 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -180,6 +182,7 @@
 			packageProductDependencies = (
 				AEAD0C572EF750EA00E2644C /* Kingfisher */,
 				AEAD0C5A2EF7511300E2644C /* VLCUI */,
+				D91B250A18C64733A8E20102 /* Sparkle */,
 			);
 			productName = Crunchyflix;
 			productReference = AE2F91D42EF3B941005C84CC /* Crunchyflix.app */;
@@ -239,6 +242,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AEAD0C562EF750EA00E2644C /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				D91B250A18C64733A8E20101 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				AEAD0C592EF7511200E2644C /* XCLocalSwiftPackageReference "Dependencies/VLCUI" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -621,6 +625,14 @@
 				revision = d30a5fad881137e2267f96a8e3fc35c58999bb94;
 			};
 		};
+		D91B250A18C64733A8E20101 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -633,6 +645,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AEAD0C592EF7511200E2644C /* XCLocalSwiftPackageReference "Dependencies/VLCUI" */;
 			productName = VLCUI;
+		};
+		D91B250A18C64733A8E20102 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D91B250A18C64733A8E20101 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -37,6 +37,15 @@ jobs:
             -destination 'platform=macOS,arch=arm64' \
             -derivedDataPath '${{ runner.temp }}/crunchyflix-build' \
             -parallel-testing-enabled NO \
+            -onlyUsePackageVersionsFromResolvedFile \
             CODE_SIGN_IDENTITY=- \
             DEVELOPMENT_TEAM= \
             MPV_PREFIX="$(brew --prefix mpv)"
+      - name: Verify Sparkle is linked and embedded
+        env:
+          BUILT_APP: ${{ runner.temp }}/crunchyflix-build/Build/Products/Debug/Crunchyflix.app
+        run: |
+          framework="$BUILT_APP/Contents/Frameworks/Sparkle.framework"
+          test -f "$framework/Sparkle"
+          test -d "$framework/Versions/Current/XPCServices/Installer.xpc"
+          otool -L "$BUILT_APP/Contents/MacOS/Crunchyflix" | grep -F 'Sparkle.framework/'
